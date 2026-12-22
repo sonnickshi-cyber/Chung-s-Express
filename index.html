@@ -6,15 +6,14 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#171717">
   <title>Chung Express</title>
-
   <link rel="manifest" href="./manifest.webmanifest">
   <link rel="apple-touch-icon" href="./icon-192.png">
-
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-title" content="Chung Express">
 
   <style>
     * { box-sizing: border-box; }
+
     body {
       margin: 0;
       min-height: 100vh;
@@ -27,41 +26,104 @@
       text-align: center;
       padding: 24px;
     }
+
     main { max-width: 420px; width: 100%; }
+
     img {
       width: 190px;
       height: 190px;
       object-fit: contain;
       margin-bottom: 20px;
     }
+
     h1 { font-size: 30px; }
     p { color: #ddd; line-height: 1.5; }
-    a {
+
+    a, button {
       display: block;
-      margin-top: 28px;
+      width: 100%;
+      margin-top: 16px;
       padding: 17px;
-      background: #b52626;
-      color: white;
-      text-decoration: none;
+      border: 0;
       border-radius: 10px;
       font-size: 18px;
       font-weight: bold;
+      cursor: pointer;
+      text-decoration: none;
+    }
+
+    .order {
+      background: #b52626;
+      color: white;
+      margin-top: 28px;
+    }
+
+    .install {
+      background: #d6ad55;
+      color: #171717;
+    }
+
+    #message {
+      font-size: 14px;
+      color: #ddd;
+      margin-top: 18px;
     }
   </style>
 </head>
+
 <body>
   <main>
     <img src="./icon-512.png" alt="Chung Express Logo">
+
     <h1>CHUNG EXPRESS</h1>
     <p>Fresh Food. Easy Online Ordering.</p>
     <p>Order your favorite food online.</p>
 
-    <a href="https://www.ordertogo.com/restaurants/chungexpressnew/mesh">
-      ORDER ONLINE
+    <a class="order"
+       href="https://www.ordertogo.com/restaurants/chungexpressnew/mesh">
+       ORDER ONLINE
     </a>
+
+    <button class="install" id="installButton">
+      INSTALL CHUNG EXPRESS APP
+    </button>
+
+    <p id="message">
+      Install our app on your phone for easy access.
+    </p>
   </main>
 
   <script>
+    let deferredPrompt;
+    const installButton = document.getElementById("installButton");
+    const message = document.getElementById("message");
+
+    window.addEventListener("beforeinstallprompt", (event) => {
+      event.preventDefault();
+      deferredPrompt = event;
+    });
+
+    installButton.addEventListener("click", async () => {
+      if (deferredPrompt) {
+        deferredPrompt.prompt();
+        const result = await deferredPrompt.userChoice;
+
+        if (result.outcome === "accepted") {
+          message.textContent = "Thank you for installing Chung Express!";
+        } else {
+          message.textContent = "You can install Chung Express anytime.";
+        }
+
+        deferredPrompt = null;
+      } else if (/iphone|ipad|ipod/i.test(navigator.userAgent)) {
+        message.textContent =
+          "On iPhone: Open this page in Safari, tap Share, then Add to Home Screen.";
+      } else {
+        message.textContent =
+          "If Install is not available, open Chrome menu (⋮) and choose Install app or Add to Home screen.";
+      }
+    });
+
     if ("serviceWorker" in navigator) {
       navigator.serviceWorker.register("./service-worker.js");
     }
