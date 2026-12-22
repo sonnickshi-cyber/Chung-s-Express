@@ -1,0 +1,70 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#171717">
+  <title>Chung Express</title>
+
+  <link rel="manifest" href="./manifest.webmanifest">
+  <link rel="apple-touch-icon" href="./icon-192.png">
+
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="Chung Express">
+
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: #171717;
+      color: white;
+      font-family: Arial, sans-serif;
+      text-align: center;
+      padding: 24px;
+    }
+    main { max-width: 420px; width: 100%; }
+    img {
+      width: 190px;
+      height: 190px;
+      object-fit: contain;
+      margin-bottom: 20px;
+    }
+    h1 { font-size: 30px; }
+    p { color: #ddd; line-height: 1.5; }
+    a {
+      display: block;
+      margin-top: 28px;
+      padding: 17px;
+      background: #b52626;
+      color: white;
+      text-decoration: none;
+      border-radius: 10px;
+      font-size: 18px;
+      font-weight: bold;
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <img src="./icon-512.png" alt="Chung Express Logo">
+    <h1>CHUNG EXPRESS</h1>
+    <p>Fresh Food. Easy Online Ordering.</p>
+    <p>Order your favorite food online.</p>
+
+    <a href="https://www.ordertogo.com/restaurants/chungexpressnew/mesh">
+      ORDER ONLINE
+    </a>
+  </main>
+
+  <script>
+    if ("serviceWorker" in navigator) {
+      navigator.serviceWorker.register("./service-worker.js");
+    }
+  </script>
+</body>
+</html>
