@@ -5,11 +5,9 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#171717">
-  <title>Chung Express</title>
+  <title>Chung Express - Bremerton</title>
   <link rel="manifest" href="./manifest.webmanifest">
   <link rel="apple-touch-icon" href="./icon-192.png">
-  <meta name="apple-mobile-web-app-capable" content="yes">
-  <meta name="apple-mobile-web-app-title" content="Chung Express">
 
   <style>
     * { box-sizing: border-box; }
@@ -30,32 +28,39 @@
     main { max-width: 420px; width: 100%; }
 
     img {
-      width: 190px;
-      height: 190px;
+      width: 180px;
+      height: 180px;
       object-fit: contain;
-      margin-bottom: 20px;
+      margin-bottom: 12px;
     }
 
-    h1 { font-size: 30px; }
+    h1 { font-size: 32px; margin: 8px 0; }
     p { color: #ddd; line-height: 1.5; }
+
+    .address {
+      background: #292929;
+      padding: 16px;
+      border-radius: 10px;
+      margin: 22px 0;
+      line-height: 1.6;
+    }
 
     a, button {
       display: block;
       width: 100%;
-      margin-top: 16px;
-      padding: 17px;
+      margin-top: 15px;
+      padding: 17px 10px;
       border: 0;
       border-radius: 10px;
-      font-size: 18px;
+      font-size: 17px;
       font-weight: bold;
-      cursor: pointer;
       text-decoration: none;
+      cursor: pointer;
     }
 
     .order {
       background: #b52626;
       color: white;
-      margin-top: 28px;
     }
 
     .install {
@@ -63,9 +68,13 @@
       color: #171717;
     }
 
+    .directions {
+      background: white;
+      color: #171717;
+    }
+
     #message {
-      font-size: 14px;
-      color: #ddd;
+      font-size: 13px;
       margin-top: 18px;
     }
   </style>
@@ -77,7 +86,12 @@
 
     <h1>CHUNG EXPRESS</h1>
     <p>Fresh Food. Easy Online Ordering.</p>
-    <p>Order your favorite food online.</p>
+
+    <div class="address">
+      <strong>OUR RESTAURANT LOCATION</strong><br>
+      242 1st St<br>
+      Bremerton, WA 98337
+    </div>
 
     <a class="order"
        href="https://www.ordertogo.com/restaurants/chungexpressnew/mesh">
@@ -88,17 +102,32 @@
       INSTALL CHUNG EXPRESS APP
     </button>
 
+    <a class="directions"
+       href="https://www.google.com/maps/search/?api=1&query=242%201st%20St%2C%20Bremerton%2C%20WA%2098337"
+       target="_blank" rel="noopener">
+       GET DIRECTIONS
+    </a>
+
     <p id="message">
-      Install our app on your phone for easy access.
+      Welcome to Chung Express!
+    </p>
+
+    <p style="font-size:12px;color:#aaa">
+      Please make sure you are ordering from
+      Chung Express at 242 1st St, Bremerton.
     </p>
   </main>
 
   <script>
     let deferredPrompt;
-    const installButton = document.getElementById("installButton");
-    const message = document.getElementById("message");
 
-    window.addEventListener("beforeinstallprompt", (event) => {
+    const installButton =
+      document.getElementById("installButton");
+
+    const message =
+      document.getElementById("message");
+
+    window.addEventListener("beforeinstallprompt", event => {
       event.preventDefault();
       deferredPrompt = event;
     });
@@ -106,21 +135,23 @@
     installButton.addEventListener("click", async () => {
       if (deferredPrompt) {
         deferredPrompt.prompt();
+
         const result = await deferredPrompt.userChoice;
 
-        if (result.outcome === "accepted") {
-          message.textContent = "Thank you for installing Chung Express!";
-        } else {
-          message.textContent = "You can install Chung Express anytime.";
-        }
+        message.textContent =
+          result.outcome === "accepted"
+          ? "Thank you for installing Chung Express!"
+          : "You can install Chung Express anytime.";
 
         deferredPrompt = null;
+
       } else if (/iphone|ipad|ipod/i.test(navigator.userAgent)) {
         message.textContent =
-          "On iPhone: Open this page in Safari, tap Share, then Add to Home Screen.";
+          "Open this page in Safari. Tap Share, then Add to Home Screen.";
+
       } else {
         message.textContent =
-          "If Install is not available, open Chrome menu (⋮) and choose Install app or Add to Home screen.";
+          "Open Chrome menu (three dots) and choose Install app or Add to Home screen.";
       }
     });
 
